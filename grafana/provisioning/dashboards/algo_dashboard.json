@@ -17,13 +17,13 @@
   },
   "editable": true,
   "fiscalYearStartMonth": 0,
-  "graphTooltip": 0,
+  "graphTooltip": 2,
   "id": null,
   "links": [],
   "liveNow": false,
   "panels": [
     {
-      "collapsed": true,
+      "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -31,263 +31,238 @@
         "y": 0
       },
       "id": 33,
-      "panels": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          },
-          "fieldConfig": {
-            "defaults": {
-              "color": {
-                "mode": "palette-classic"
-              },
-              "custom": {
-                "axisCenteredZero": false,
-                "axisColorMode": "text",
-                "axisLabel": "",
-                "axisPlacement": "auto",
-                "barAlignment": 0,
-                "drawStyle": "line",
-                "fillOpacity": 0,
-                "gradientMode": "none",
-                "hideFrom": {
-                  "legend": false,
-                  "tooltip": false,
-                  "viz": false
-                },
-                "lineInterpolation": "linear",
-                "lineWidth": 1,
-                "pointSize": 5,
-                "scaleDistribution": {
-                  "type": "linear"
-                },
-                "showPoints": "auto",
-                "spanNulls": false,
-                "stacking": {
-                  "group": "A",
-                  "mode": "none"
-                },
-                "thresholdsStyle": {
-                  "mode": "off"
-                }
-              },
-              "mappings": [],
-              "thresholds": {
-                "mode": "absolute",
-                "steps": [
-                  {
-                    "color": "green"
-                  },
-                  {
-                    "color": "red",
-                    "value": 80
-                  }
-                ]
-              }
-            },
-            "overrides": []
-          },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 0,
-            "y": 1
-          },
-          "id": 36,
-          "options": {
-            "legend": {
-              "calcs": [],
-              "displayMode": "list",
-              "placement": "bottom",
-              "showLegend": true
-            },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "none"
-            }
-          },
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "expr": "docker_version_tag{environment=~\"$server\", site_name=~\"$site_name\", pool_name=~\"$pool_name\"}",
-              "legendFormat": "{{site_name}}_{{pool_name}}",
-              "range": true,
-              "refId": "A"
-            }
-          ],
-          "title": "Docker Version",
-          "type": "timeseries"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          },
-          "fieldConfig": {
-            "defaults": {
-              "custom": {
-                "align": "auto",
-                "cellOptions": {
-                  "type": "auto"
-                },
-                "filterable": true,
-                "inspect": false
-              },
-              "mappings": [],
-              "thresholds": {
-                "mode": "absolute",
-                "steps": [
-                  {
-                    "color": "green"
-                  },
-                  {
-                    "color": "red",
-                    "value": 80
-                  }
-                ]
-              }
-            },
-            "overrides": [
-              {
-                "matcher": {
-                  "id": "byName",
-                  "options": "id"
-                },
-                "properties": [
-                  {
-                    "id": "custom.width",
-                    "value": 260
-                  }
-                ]
-              },
-              {
-                "matcher": {
-                  "id": "byName",
-                  "options": "Running"
-                },
-                "properties": [
-                  {
-                    "id": "unit",
-                    "value": "d"
-                  },
-                  {
-                    "id": "decimals",
-                    "value": 1
-                  },
-                  {
-                    "id": "custom.cellOptions",
-                    "value": {
-                      "type": "color-text"
-                    }
-                  },
-                  {
-                    "id": "color",
-                    "value": {
-                      "fixedColor": "dark-green",
-                      "mode": "fixed"
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          "gridPos": {
-            "h": 10,
-            "w": 24,
-            "x": 0,
-            "y": 9
-          },
-          "id": 35,
-          "options": {
-            "cellHeight": "sm",
-            "footer": {
-              "countRows": false,
-              "fields": "",
-              "reducer": [
-                "sum"
-              ],
-              "show": false
-            },
-            "showHeader": true,
-            "sortBy": [
-              {
-                "desc": true,
-                "displayName": "Label"
-              }
-            ]
-          },
-          "pluginVersion": "9.5.1",
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "expr": "(time() - container_start_time_seconds{environment=~\"$server\"})/86400",
-              "format": "table",
-              "instant": true,
-              "interval": "",
-              "legendFormat": "{{name}}",
-              "refId": "A"
-            }
-          ],
-          "title": "Containers Info",
-          "transformations": [
-            {
-              "id": "filterFieldsByName",
-              "options": {
-                "include": {
-                  "names": [
-                    "container_label_com_docker_compose_project",
-                    "container_label_com_docker_compose_project_working_dir",
-                    "container_label_com_docker_compose_service",
-                    "image",
-                    "name",
-                    "Value",
-                    "environment"
-                  ]
-                }
-              }
-            },
-            {
-              "id": "organize",
-              "options": {
-                "excludeByName": {
-                  "instance": false
-                },
-                "indexByName": {
-                  "Value": 6,
-                  "container_label_com_docker_compose_project": 0,
-                  "container_label_com_docker_compose_project_working_dir": 1,
-                  "container_label_com_docker_compose_service": 2,
-                  "environment": 4,
-                  "image": 3,
-                  "name": 5
-                },
-                "renameByName": {
-                  "Value": "Running",
-                  "container_label_com_docker_compose_project": "Label",
-                  "container_label_com_docker_compose_project_working_dir": "Working dir",
-                  "container_label_com_docker_compose_service": "Service",
-                  "environment": "Environment",
-                  "image": "Registry Image",
-                  "instance": "Environment",
-                  "name": "Name"
-                }
-              }
-            }
-          ],
-          "type": "table"
-        }
-      ],
+      "panels": [],
       "title": "Dockers Information - Per Server",
       "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 70,
+            "lineWidth": 0,
+            "spanNulls": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "id": 36,
+      "options": {
+        "alignValue": "left",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "mergeValues": true,
+        "rowHeight": 0.9,
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "group by (tag) (label_replace(container_memory_working_set_bytes{environment=~\"$server\", name!=\"fake_alert_rest_api\", image=~\".+/lynxight_.+:(develop|20[0-9]{2}\\\\..+)\"}, \"tag\", \"$1\", \"image\", \".*:(.*)\"))",
+          "legendFormat": "{{tag}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Docker Version",
+      "type": "state-timeline"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Running"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "d"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-green",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 9
+      },
+      "id": 35,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Label"
+          }
+        ]
+      },
+      "pluginVersion": "9.5.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "editorMode": "code",
+          "expr": "(time() - container_start_time_seconds{environment=~\"$server\"})/86400",
+          "format": "table",
+          "instant": true,
+          "interval": "",
+          "legendFormat": "{{name}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Containers Info",
+      "transformations": [
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "container_label_com_docker_compose_project",
+                "container_label_com_docker_compose_project_working_dir",
+                "container_label_com_docker_compose_service",
+                "image",
+                "name",
+                "Value",
+                "environment"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "instance": false
+            },
+            "indexByName": {
+              "Value": 6,
+              "container_label_com_docker_compose_project": 0,
+              "container_label_com_docker_compose_project_working_dir": 1,
+              "container_label_com_docker_compose_service": 2,
+              "environment": 4,
+              "image": 3,
+              "name": 5
+            },
+            "renameByName": {
+              "Value": "Running",
+              "container_label_com_docker_compose_project": "Label",
+              "container_label_com_docker_compose_project_working_dir": "Working dir",
+              "container_label_com_docker_compose_service": "Service",
+              "environment": "Environment",
+              "image": "Registry Image",
+              "instance": "Environment",
+              "name": "Name"
+            }
+          }
+        }
+      ],
+      "type": "table"
     },
     {
       "collapsed": false,
@@ -295,7 +270,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 1
+        "y": 19
       },
       "id": 4,
       "panels": [],
@@ -363,7 +338,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 2
+        "y": 20
       },
       "id": 3,
       "options": {
@@ -446,7 +421,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 2
+        "y": 20
       },
       "id": 2,
       "interval": "30m",
@@ -576,7 +551,7 @@
               "options": {
                 "mode": "exclude",
                 "names": [
-                  "uk-pl-the-triangle_leisure"
+                  "bnei-brak_main"
                 ],
                 "prefix": "All except:",
                 "readOnly": true
@@ -599,7 +574,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 10
+        "y": 28
       },
       "id": 1,
       "options": {
@@ -692,7 +667,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 10
+        "y": 28
       },
       "id": 29,
       "options": {
@@ -729,7 +704,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 18
+        "y": 36
       },
       "id": 12,
       "panels": [],
@@ -799,7 +774,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 19
+        "y": 37
       },
       "id": 14,
       "options": {
@@ -892,7 +867,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 19
+        "y": 37
       },
       "id": 45,
       "options": {
@@ -985,7 +960,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 27
+        "y": 45
       },
       "id": 40,
       "options": {
@@ -1074,38 +1049,13 @@
             ]
           }
         },
-        "overrides": [
-          {
-            "__systemRef": "hideSeriesFrom",
-            "matcher": {
-              "id": "byNames",
-              "options": {
-                "mode": "exclude",
-                "names": [
-                  "uk-pl-the-triangle_leisure"
-                ],
-                "prefix": "All except:",
-                "readOnly": true
-              }
-            },
-            "properties": [
-              {
-                "id": "custom.hideFrom",
-                "value": {
-                  "legend": false,
-                  "tooltip": false,
-                  "viz": true
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 27
+        "y": 45
       },
       "id": 15,
       "options": {
@@ -1200,7 +1150,7 @@
               "options": {
                 "mode": "exclude",
                 "names": [
-                  "uk-pl-the-triangle_leisure"
+                  "bnei-brak_main"
                 ],
                 "prefix": "All except:",
                 "readOnly": true
@@ -1223,7 +1173,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 35
+        "y": 53
       },
       "id": 16,
       "options": {
@@ -1316,7 +1266,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 35
+        "y": 53
       },
       "id": 13,
       "options": {
@@ -1410,7 +1360,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 43
+        "y": 61
       },
       "id": 53,
       "options": {
@@ -1447,7 +1397,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 51
+        "y": 69
       },
       "id": 5,
       "panels": [],
@@ -1516,7 +1466,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 52
+        "y": 70
       },
       "id": 6,
       "options": {
@@ -1640,7 +1590,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 52
+        "y": 70
       },
       "id": 49,
       "options": {
@@ -1775,7 +1725,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 60
+        "y": 78
       },
       "id": 11,
       "options": {
@@ -1911,7 +1861,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 60
+        "y": 78
       },
       "id": 7,
       "options": {
@@ -2047,7 +1997,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 68
+        "y": 86
       },
       "id": 55,
       "options": {
@@ -2182,7 +2132,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 68
+        "y": 86
       },
       "id": 10,
       "options": {
@@ -2341,7 +2291,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 76
+        "y": 94
       },
       "id": 54,
       "options": {
@@ -2390,7 +2340,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 84
+        "y": 102
       },
       "id": 24,
       "panels": [
@@ -2498,7 +2448,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 85
+        "y": 103
       },
       "id": 18,
       "panels": [],
@@ -2568,7 +2518,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 86
+        "y": 104
       },
       "id": 17,
       "options": {
@@ -2660,7 +2610,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 86
+        "y": 104
       },
       "id": 19,
       "options": {
@@ -2779,7 +2729,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 94
+        "y": 112
       },
       "id": 20,
       "options": {
@@ -2873,7 +2823,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 94
+        "y": 112
       },
       "id": 22,
       "options": {
@@ -2963,7 +2913,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 102
+        "y": 120
       },
       "id": 21,
       "options": {
@@ -3052,7 +3002,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 102
+        "y": 120
       },
       "id": 23,
       "options": {
@@ -3091,7 +3041,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 110
+        "y": 128
       },
       "id": 58,
       "panels": [],
@@ -3159,7 +3109,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 111
+        "y": 129
       },
       "id": 59,
       "options": {
@@ -3251,7 +3201,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 111
+        "y": 129
       },
       "id": 60,
       "options": {
@@ -3353,7 +3303,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 119
+        "y": 137
       },
       "id": 56,
       "options": {
@@ -3456,7 +3406,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 119
+        "y": 137
       },
       "id": 57,
       "options": {
@@ -3489,7 +3439,7 @@
       "description": "Per-pool global overcrowding threshold (max swimmers in the whole pool) in use by the DecisionEngine, delivered by the backend (AT-1256/AT-1385). -1 = condition disabled (backend sent null)."
     }
   ],
-  "refresh": false,
+  "refresh": "",
   "schemaVersion": 38,
   "style": "dark",
   "tags": [],
@@ -3624,13 +3574,13 @@
     ]
   },
   "time": {
-    "from": "now-14d",
+    "from": "now-7d",
     "to": "now"
   },
   "timepicker": {},
   "timezone": "",
   "title": "Algo Dashboard",
   "uid": "aef45764-300d-4d98-b1f8-7e11c55cae32",
-  "version": 34,
+  "version": 38,
   "weekStart": ""
 }
